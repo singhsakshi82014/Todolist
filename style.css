@@ -1,0 +1,176 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding-top: 50px;
+    margin: 0;
+}
+
+.container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 500px;
+}
+
+h1 {
+    text-align: center;
+    color: #4a90e2;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+#todo-input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+#todo-input:focus {
+    border-color: #4a90e2;
+    outline: none;
+}
+
+#add-button {
+    padding: 10px 20px;
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#add-button:hover {
+    background-color: #3b7cd1;
+}
+
+#add-button:active {
+    transform: scale(0.98);
+}
+
+/* List Styling */
+#todo-list {
+    list-style: none;
+    padding: 0;
+}
+
+#todo-list li {
+    display: flex;
+    /* ADDED: Allows elements to wrap on smaller screens */
+    flex-wrap: wrap; 
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border-left: 5px solid #4a90e2;
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+.task-text {
+    flex-grow: 1;
+    cursor: pointer;
+    margin-right: 10px;
+    /* CHANGED: Allows text to wrap to a new line */
+    white-space: normal; 
+    word-break: break-word; /* Prevents overflow from very long words */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 16px;
+    min-width: 0; /* Ensures task-text can shrink */
+}
+
+/* Completed Task Styling (Mark as Complete - the 'Create' feature) */
+.completed .task-text {
+    text-decoration: line-through;
+    color: #aaa;
+}
+
+.completed {
+    border-left-color: #2ecc71 !important; /* Green for completed */
+    background-color: #e8f8f5 !important;
+}
+
+/* Action Buttons */
+.actions button {
+    padding: 8px 12px;
+    margin-left: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: opacity 0.2s, background-color 0.2s;
+    flex-shrink: 0; /* Prevents buttons from shrinking in mobile view */
+}
+
+.actions button:hover {
+    opacity: 0.8;
+}
+
+.edit-btn {
+    background-color: #f39c12; /* Orange */
+    color: white;
+}
+
+.delete-btn {
+    background-color: #e74c3c; /* Red */
+    color: white;
+}
+
+.save-btn {
+    background-color: #2ecc71; /* Green */
+    color: white;
+}
+
+/* Input field for editing */
+.edit-input {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-right: 10px;
+    font-size: 16px;
+    min-width: 150px;
+}
+
+/* --- 📱 MEDIA QUERY FOR MOBILE FRIENDLINESS (New Addition) --- */
+@media (max-width: 600px) {
+    /* Stack the content vertically for easy tapping and reading */
+    #todo-list li {
+        flex-direction: column; 
+        align-items: flex-start;
+        padding: 10px;
+    }
+
+    /* Make the task text take up the full width */
+    .task-text {
+        width: 100%; 
+        margin-bottom: 10px; /* Space between text and buttons */
+        margin-right: 0;
+    }
+
+    /* Group and align the action buttons to the right */
+    .actions {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end; 
+        margin-top: 5px;
+    }
+}
